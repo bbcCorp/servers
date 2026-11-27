@@ -121,30 +121,30 @@ services:
   #     - servers
 
 
-  hindsight:
-    image: ${HINDSIGHT_DOCKER_IMAGE:-ghcr.io/vectorize-io/hindsight:latest}
-    container_name: hindsight
-    ports:
-      - "${HINDSIGHT_PORT:-8080}:8080"
-    environment:
-      DATABASE_URL: "postgresql://hindsight_user:hindsight@1@postgres:5432/postgres?application_name=hindsight"
-      HINDSIGHT_API_LLM_PROVIDER: "ollama"
-      HINDSIGHT_API_LLM_API_KEY: "${LLM_API_KEY}"
-      HINDSIGHT_API_LLM_BASE_URL: "${LLM_API}"
-      HINDSIGHT_API_LLM_MODEL: "${LLM_DEFAULT_MODEL}"
-      HINDSIGHT_API_EMBEDDINGS_PROVIDER: "ollama"
-      HINDSIGHT_API_EMBEDDINGS_BASE_URL: "${LLM_API}"
-      HINDSIGHT_API_EMBEDDINGS_MODEL: "${LLM_EMBEDDING_MODEL}"
-      HINDSIGHT_API_RERANKER_PROVIDER: "none"
-      LOG_LEVEL: "info"
-    depends_on:
-      postgres:
-        condition: service_healthy
-    volumes:
-      - ./dev-servers/hindsight/data:/app/data
-    restart: always
-    networks:
-      - servers
+  # hindsight:
+  #   image: ${HINDSIGHT_DOCKER_IMAGE:-ghcr.io/vectorize-io/hindsight:latest}
+  #   container_name: hindsight
+  #   ports:
+  #     - "${HINDSIGHT_PORT:-8080}:8080"
+  #   environment:
+  #     DATABASE_URL: "postgresql://hindsight_user:hindsight@1@postgres:5432/postgres?application_name=hindsight"
+  #     HINDSIGHT_API_LLM_PROVIDER: "ollama"
+  #     HINDSIGHT_API_LLM_API_KEY: "${LLM_API_KEY}"
+  #     HINDSIGHT_API_LLM_BASE_URL: "${LLM_API}"
+  #     HINDSIGHT_API_LLM_MODEL: "${LLM_DEFAULT_MODEL}"
+  #     HINDSIGHT_API_EMBEDDINGS_PROVIDER: "ollama"
+  #     HINDSIGHT_API_EMBEDDINGS_BASE_URL: "${LLM_API}"
+  #     HINDSIGHT_API_EMBEDDINGS_MODEL: "${LLM_EMBEDDING_MODEL}"
+  #     HINDSIGHT_API_RERANKER_PROVIDER: "none"
+  #     LOG_LEVEL: "info"
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #   volumes:
+  #     - ./dev-servers/hindsight/data:/app/data
+  #   restart: always
+  #   networks:
+  #     - servers
 
   # n8n Agent Workflow server
   # Remeber to set the permission to the folder
